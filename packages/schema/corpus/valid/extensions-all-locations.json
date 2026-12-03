@@ -1,0 +1,36 @@
+{
+  "opennpc": "0.1-draft",
+  "info": {
+    "title": "Corpus",
+    "language": "fr"
+  },
+  "x-build": 1,
+  "places": {
+    "house": {
+      "x-light": "warm"
+    }
+  },
+  "npcs": {
+    "penny": {
+      "name": "Penny",
+      "x-portrait": "penny.png",
+      "services": {
+        "shop": {
+          "type": "merchant",
+          "x-price-mult": 1.2
+        }
+      },
+      "schedule": {
+        "x-note": "n",
+        "blocks": [
+          {
+            "from": 0,
+            "activity": "home",
+            "place": "house",
+            "x-anim": "idle"
+          }
+        ]
+      }
+    }
+  }
+}

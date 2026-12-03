@@ -1,0 +1,621 @@
+{
+  "opennpc": "0.1-draft",
+  "info": {
+    "title": "Arcanus Legends — village NPCs",
+    "version": "2026-12-03",
+    "language": "en",
+    "description": "Arcanus Legends' village NPCs as designed in docs/game_design/living_village.md §4–§6: the eight current NPCs (ids from ScriptableObjects/NPC; Shelby dropped) plus Hesk and Ysolde from Dungeon 2. Services follow the §4 table, schedules the §5.1 rule (4–6 blocks, at least 8 daytime hours at work). Homeless NPCs fall back to the Mayor's house. x-arcanus-utility carries today's NPCUtility flags."
+  },
+  "x-arcanus-source": "docs/game_design/living_village.md",
+  "places": {
+    "mayor-house": {
+      "name": "Mayor's House",
+      "anchor": "x-arcanus-anchor:mayor-house/home-door"
+    },
+    "mayor-desk": {
+      "name": "Town ledger desk",
+      "anchor": "x-arcanus-anchor:mayor-house/station"
+    },
+    "mayor-workbench": {
+      "name": "Workbench",
+      "anchor": "x-arcanus-anchor:mayor-house/workbench"
+    },
+    "mayor-porch": {
+      "name": "Mayor's porch",
+      "anchor": "x-arcanus-anchor:mayor-house/porch"
+    },
+    "merchant-house": {
+      "name": "Merchant's House",
+      "anchor": "x-arcanus-anchor:merchant-house/home-door"
+    },
+    "merchant-counter": {
+      "name": "Shop counter",
+      "anchor": "x-arcanus-anchor:merchant-house/station"
+    },
+    "warehouse-chest": {
+      "name": "Storage chest",
+      "anchor": "x-arcanus-anchor:merchant-house/annex-chest"
+    },
+    "librarian-house": {
+      "name": "Librarian's House",
+      "anchor": "x-arcanus-anchor:librarian-house/home-door"
+    },
+    "writing-desk": {
+      "name": "Writing desk",
+      "anchor": "x-arcanus-anchor:librarian-house/writing-desk"
+    },
+    "reading-table": {
+      "name": "Reading table",
+      "anchor": "x-arcanus-anchor:librarian-house/reading-table"
+    },
+    "druid-house": {
+      "name": "Druid's House",
+      "anchor": "x-arcanus-anchor:druid-house/home-door"
+    },
+    "alchemy-desk": {
+      "name": "Alchemy desk",
+      "anchor": "x-arcanus-anchor:druid-house/station"
+    },
+    "well-house": {
+      "name": "Well House",
+      "anchor": "x-arcanus-anchor:well-house/home-door"
+    },
+    "village-well": {
+      "name": "The village well",
+      "anchor": "x-arcanus-anchor:well-house/station"
+    },
+    "forge": {
+      "name": "Forge",
+      "anchor": "x-arcanus-anchor:forge-house/home-door"
+    },
+    "anvil": {
+      "name": "Anvil",
+      "anchor": "x-arcanus-anchor:forge-house/station"
+    },
+    "pool": {
+      "name": "Village pool",
+      "anchor": "x-arcanus-anchor:village/social-pool"
+    },
+    "arcanus-tree": {
+      "name": "The Arcanus Tree",
+      "anchor": "x-arcanus-anchor:village/social-tree"
+    },
+    "market": {
+      "name": "Market square",
+      "anchor": "x-arcanus-anchor:village/wander-market"
+    },
+    "village-paths": {
+      "name": "Village paths",
+      "anchor": "x-arcanus-anchor:village/wander-paths"
+    }
+  },
+  "npcs": {
+    "zone1brooke": {
+      "name": "Brooke",
+      "title": "Mayor",
+      "speaker": "speaker:zone1brooke",
+      "dialog": "dialog:zone1brooke",
+      "home": "x-arcanus-building:mayor-house",
+      "services": {
+        "village-management": {
+          "type": "village-management",
+          "name": "Village",
+          "station": "mayor-desk",
+          "description": "Building and renovation runes, the village quest board."
+        },
+        "workbench": {
+          "type": "crafting",
+          "name": "Workbench",
+          "station": "mayor-workbench",
+          "provides": [
+            "recipe:basic-wand",
+            "recipe:flame-wand",
+            "recipe:grove-wand"
+          ],
+          "description": "Tier 1 wand crafting until the Forge exists."
+        }
+      },
+      "schedule": {
+        "fallback": "mayor-house",
+        "blocks": [
+          {
+            "from": 6,
+            "activity": "home",
+            "place": "mayor-house"
+          },
+          {
+            "from": 8,
+            "activity": "work",
+            "place": "mayor-desk"
+          },
+          {
+            "from": 12,
+            "activity": "meeting",
+            "place": "mayor-porch"
+          },
+          {
+            "from": 13,
+            "activity": "work",
+            "place": "mayor-desk"
+          },
+          {
+            "from": 19,
+            "activity": "meeting",
+            "place": "arcanus-tree"
+          },
+          {
+            "from": 22,
+            "activity": "sleep",
+            "place": "mayor-house",
+            "interruptible": false
+          }
+        ]
+      },
+      "x-arcanus-utility": 16
+    },
+    "zone1penny": {
+      "name": "Penny",
+      "title": "Merchant",
+      "speaker": "speaker:zone1penny",
+      "dialog": "dialog:zone1penny",
+      "home": "x-arcanus-building:merchant-house",
+      "services": {
+        "shop": {
+          "type": "merchant",
+          "name": "Trade",
+          "station": "merchant-counter",
+          "provides": [
+            "item:health-potion",
+            "item:mana-potion"
+          ],
+          "description": "Buy potions, tier 1 bases and a rotating augment; sell surplus materials."
+        }
+      },
+      "schedule": {
+        "fallback": "mayor-house",
+        "blocks": [
+          {
+            "from": 6,
+            "activity": "home",
+            "place": "merchant-house"
+          },
+          {
+            "from": 8,
+            "activity": "work",
+            "place": "merchant-counter"
+          },
+          {
+            "from": 12,
+            "activity": "meeting",
+            "place": "pool"
+          },
+          {
+            "from": 13,
+            "activity": "work",
+            "place": "merchant-counter"
+          },
+          {
+            "from": 18,
+            "activity": "wander",
+            "place": "market"
+          },
+          {
+            "from": 21,
+            "activity": "home",
+            "place": "merchant-house"
+          },
+          {
+            "from": 23,
+            "activity": "sleep",
+            "place": "merchant-house",
+            "interruptible": false
+          }
+        ]
+      },
+      "x-arcanus-utility": 1,
+      "description": "living_village.md §5.1's example schedule."
+    },
+    "zone1quill": {
+      "name": "Quill",
+      "title": "Librarian",
+      "speaker": "speaker:zone1quill",
+      "dialog": "dialog:zone1quill",
+      "home": "x-arcanus-building:librarian-house",
+      "services": {
+        "spell-crafting": {
+          "type": "crafting",
+          "name": "Spell pages",
+          "station": "writing-desk",
+          "description": "Compose and edit spell pages."
+        }
+      },
+      "schedule": {
+        "fallback": "mayor-house",
+        "blocks": [
+          {
+            "from": 7,
+            "activity": "home",
+            "place": "librarian-house"
+          },
+          {
+            "from": 9,
+            "activity": "work",
+            "place": "writing-desk"
+          },
+          {
+            "from": 13,
+            "activity": "meeting",
+            "place": "pool"
+          },
+          {
+            "from": 14,
+            "activity": "work",
+            "place": "writing-desk"
+          },
+          {
+            "from": 19,
+            "activity": "home",
+            "place": "librarian-house"
+          },
+          {
+            "from": 23,
+            "activity": "sleep",
+            "place": "librarian-house",
+            "interruptible": false
+          }
+        ]
+      },
+      "x-arcanus-utility": 2
+    },
+    "zone1paige": {
+      "name": "Paige",
+      "title": "Librarian",
+      "speaker": "speaker:zone1paige",
+      "dialog": "dialog:zone1paige",
+      "home": "x-arcanus-building:librarian-house",
+      "services": {
+        "study": {
+          "type": "study",
+          "name": "Study",
+          "station": "reading-table",
+          "description": "Unlock discovered spell modules with crystals and cores."
+        }
+      },
+      "schedule": {
+        "fallback": "mayor-house",
+        "blocks": [
+          {
+            "from": 6,
+            "activity": "home",
+            "place": "librarian-house"
+          },
+          {
+            "from": 8,
+            "activity": "work",
+            "place": "reading-table"
+          },
+          {
+            "from": 12,
+            "activity": "wander",
+            "place": "village-paths"
+          },
+          {
+            "from": 13,
+            "activity": "work",
+            "place": "reading-table"
+          },
+          {
+            "from": 18,
+            "activity": "meeting",
+            "place": "arcanus-tree"
+          },
+          {
+            "from": 22,
+            "activity": "sleep",
+            "place": "librarian-house",
+            "interruptible": false
+          }
+        ]
+      },
+      "x-arcanus-utility": 8
+    },
+    "zone1willow": {
+      "name": "Willow",
+      "title": "Retired Druid",
+      "speaker": "speaker:zone1willow",
+      "dialog": "dialog:zone1willow",
+      "home": "x-arcanus-building:druid-house",
+      "services": {
+        "alchemy": {
+          "type": "alchemy",
+          "name": "Tonics",
+          "station": "alchemy-desk",
+          "provides": [
+            "item:health-potion",
+            "item:mana-potion"
+          ],
+          "description": "Potions from Nature and Frost cores; a daily herb gift."
+        }
+      },
+      "schedule": {
+        "fallback": "mayor-house",
+        "blocks": [
+          {
+            "from": 5,
+            "activity": "wander",
+            "place": "village-paths"
+          },
+          {
+            "from": 8,
+            "activity": "work",
+            "place": "alchemy-desk"
+          },
+          {
+            "from": 12,
+            "activity": "meeting",
+            "place": "arcanus-tree"
+          },
+          {
+            "from": 14,
+            "activity": "work",
+            "place": "alchemy-desk"
+          },
+          {
+            "from": 19,
+            "activity": "home",
+            "place": "druid-house"
+          },
+          {
+            "from": 21,
+            "activity": "sleep",
+            "place": "druid-house",
+            "interruptible": false
+          }
+        ]
+      },
+      "x-arcanus-utility": 4
+    },
+    "zone1axel": {
+      "name": "Axel",
+      "title": "Warehouse",
+      "speaker": "speaker:zone1axel",
+      "dialog": "dialog:zone1axel",
+      "home": "x-arcanus-building:merchant-house",
+      "services": {
+        "storage": {
+          "type": "storage",
+          "name": "Storage",
+          "station": "warehouse-chest",
+          "description": "Shared world storage."
+        }
+      },
+      "schedule": {
+        "fallback": "mayor-house",
+        "blocks": [
+          {
+            "from": 6,
+            "activity": "home",
+            "place": "merchant-house"
+          },
+          {
+            "from": 8,
+            "activity": "work",
+            "place": "warehouse-chest"
+          },
+          {
+            "from": 12,
+            "activity": "meeting",
+            "place": "pool"
+          },
+          {
+            "from": 13,
+            "activity": "work",
+            "place": "warehouse-chest"
+          },
+          {
+            "from": 18,
+            "activity": "home",
+            "place": "merchant-house"
+          },
+          {
+            "from": 22,
+            "activity": "sleep",
+            "place": "merchant-house",
+            "interruptible": false
+          }
+        ]
+      },
+      "x-arcanus-utility": 32
+    },
+    "zone1pierre": {
+      "name": "Pierre",
+      "title": "Builder",
+      "speaker": "speaker:zone1pierre",
+      "dialog": "dialog:zone1pierre",
+      "schedule": {
+        "fallback": "mayor-house",
+        "blocks": [
+          {
+            "from": 6,
+            "activity": "wander",
+            "place": "village-paths"
+          },
+          {
+            "from": 12,
+            "activity": "meeting",
+            "place": "mayor-porch"
+          },
+          {
+            "from": 13,
+            "activity": "wander",
+            "place": "village-paths"
+          },
+          {
+            "from": 20,
+            "activity": "home",
+            "place": "mayor-house"
+          },
+          {
+            "from": 22,
+            "activity": "sleep",
+            "place": "mayor-house",
+            "interruptible": false
+          }
+        ]
+      },
+      "x-arcanus-utility": 0,
+      "description": "Walks the village; renovation help comes later. No house of his own."
+    },
+    "zone1lowkey": {
+      "name": "Lowkey",
+      "title": "Guide",
+      "speaker": "speaker:zone1lowkey",
+      "dialog": "dialog:zone1lowkey",
+      "schedule": {
+        "fallback": "mayor-house",
+        "blocks": [
+          {
+            "from": 7,
+            "activity": "wander",
+            "place": "market"
+          },
+          {
+            "from": 12,
+            "activity": "meeting",
+            "place": "arcanus-tree"
+          },
+          {
+            "from": 14,
+            "activity": "wander",
+            "place": "village-paths"
+          },
+          {
+            "from": 20,
+            "activity": "home",
+            "place": "mayor-house"
+          },
+          {
+            "from": 23,
+            "activity": "sleep",
+            "place": "mayor-house",
+            "interruptible": false
+          }
+        ]
+      },
+      "x-arcanus-utility": 0,
+      "description": "Hints and a recap of the current goal. No house of his own."
+    },
+    "zone2hesk": {
+      "name": "Hesk",
+      "title": "Wellkeeper",
+      "speaker": "speaker:zone2hesk",
+      "dialog": "dialog:zone2hesk",
+      "home": "x-arcanus-building:well-house",
+      "services": {
+        "refill": {
+          "type": "refill",
+          "name": "Refill flasks",
+          "station": "village-well",
+          "description": "Daily flask refill: 2 health and 2 mana per in-game day."
+        }
+      },
+      "schedule": {
+        "fallback": "mayor-house",
+        "blocks": [
+          {
+            "from": 5,
+            "activity": "work",
+            "place": "village-well"
+          },
+          {
+            "from": 11,
+            "activity": "meeting",
+            "place": "pool"
+          },
+          {
+            "from": 12,
+            "activity": "work",
+            "place": "village-well"
+          },
+          {
+            "from": 18,
+            "activity": "wander",
+            "place": "village-paths"
+          },
+          {
+            "from": 20,
+            "activity": "home",
+            "place": "well-house"
+          },
+          {
+            "from": 22,
+            "activity": "sleep",
+            "place": "well-house",
+            "interruptible": false
+          }
+        ]
+      },
+      "description": "Dungeon 2 NPC (living_village.md §6); arrives after the Wellspring line."
+    },
+    "zone2ysolde": {
+      "name": "Ysolde",
+      "title": "Rimesmith",
+      "speaker": "speaker:zone2ysolde",
+      "dialog": "dialog:zone2ysolde",
+      "home": "x-arcanus-building:forge-house",
+      "services": {
+        "forge": {
+          "type": "crafting",
+          "name": "Forge",
+          "station": "anvil",
+          "provides": [
+            "recipe:basic-wand",
+            "recipe:flame-wand",
+            "recipe:grove-wand",
+            "recipe:thunder-wand",
+            "recipe:frost-wand",
+            "recipe:temper-flame-wand"
+          ],
+          "description": "Wand crafting at every tier; Temper, Reforge, Salvage."
+        }
+      },
+      "schedule": {
+        "fallback": "mayor-house",
+        "blocks": [
+          {
+            "from": 6,
+            "activity": "home",
+            "place": "forge"
+          },
+          {
+            "from": 7,
+            "activity": "work",
+            "place": "anvil"
+          },
+          {
+            "from": 12,
+            "activity": "meeting",
+            "place": "pool"
+          },
+          {
+            "from": 13,
+            "activity": "work",
+            "place": "anvil"
+          },
+          {
+            "from": 19,
+            "activity": "meeting",
+            "place": "arcanus-tree"
+          },
+          {
+            "from": 22,
+            "activity": "sleep",
+            "place": "forge",
+            "interruptible": false
+          }
+        ]
+      },
+      "description": "Dungeon 2 NPC (living_village.md §6); arrives with the Forge rune."
+    }
+  }
+}

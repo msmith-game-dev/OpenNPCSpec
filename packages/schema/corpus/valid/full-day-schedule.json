@@ -1,0 +1,55 @@
+{
+  "opennpc": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "places": {
+    "counter": {
+      "name": "Shop counter",
+      "anchor": "x-arcanus-anchor:merchant-house/station"
+    },
+    "house": {}
+  },
+  "npcs": {
+    "penny": {
+      "name": "Penny",
+      "schedule": {
+        "blocks": [
+          {
+            "from": 6,
+            "activity": "home",
+            "place": "house"
+          },
+          {
+            "from": 8,
+            "activity": "work",
+            "place": "counter"
+          },
+          {
+            "from": 12.5,
+            "activity": "meeting",
+            "place": "house",
+            "interruptible": true
+          },
+          {
+            "from": 13,
+            "activity": "work",
+            "place": "counter"
+          },
+          {
+            "from": 18,
+            "activity": "wander",
+            "place": "house"
+          },
+          {
+            "from": 23,
+            "activity": "sleep",
+            "place": "house",
+            "interruptible": false
+          }
+        ],
+        "fallback": "house"
+      }
+    }
+  }
+}

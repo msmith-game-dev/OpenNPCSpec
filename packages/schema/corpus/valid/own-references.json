@@ -1,0 +1,36 @@
+{
+  "opennpc": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "places": {
+    "counter": {
+      "name": "Shop counter",
+      "anchor": "x-arcanus-anchor:merchant-house/station"
+    },
+    "house": {}
+  },
+  "npcs": {
+    "penny": {
+      "name": "Penny",
+      "services": {
+        "shop": {
+          "type": "merchant"
+        }
+      }
+    },
+    "axel": {
+      "name": "Axel",
+      "services": {
+        "storage": {
+          "type": "storage",
+          "provides": [
+            "npc-service:penny/shop",
+            "npc:penny",
+            "place:counter"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "opennpc": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "npcs": {
+    "penny": {
+      "name": "Penny",
+      "title": "Merchant",
+      "description": "Runs the shop.",
+      "speaker": "speaker:zone1penny",
+      "dialog": "dialog:zone1penny",
+      "home": "x-arcanus-building:merchant-house"
+    }
+  }
+}

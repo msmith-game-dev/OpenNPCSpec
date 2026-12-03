@@ -1,0 +1,32 @@
+{
+  "opennpc": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "places": {
+    "counter": {
+      "name": "Shop counter",
+      "anchor": "x-arcanus-anchor:merchant-house/station"
+    },
+    "house": {}
+  },
+  "npcs": {
+    "penny": {
+      "name": "Penny",
+      "schedule": {
+        "blocks": [
+          {
+            "from": 20,
+            "activity": "sleep",
+            "place": "house"
+          },
+          {
+            "from": 7,
+            "activity": "work",
+            "place": "counter"
+          }
+        ]
+      }
+    }
+  }
+}

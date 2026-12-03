@@ -1,0 +1,11 @@
+{
+  "$comment": "OpenGameSpec ADR-0004 exports declaration: where each kind this specification defines lives in a document, so a tool can index an NPC document without understanding it. Zero dependencies, like the schema. Each map is an RFC 6901 JSON Pointer to an id-keyed object whose keys are the entity ids; a {name} token stands for every key of the enclosing map, and the entity's id-path is those keys joined by '/'.",
+  "spec": "opennpc",
+  "version": "0.1-draft",
+  "versionField": "opennpc",
+  "kinds": {
+    "npc": { "maps": ["/npcs"] },
+    "npc-service": { "maps": ["/npcs/{npc}/services"] },
+    "place": { "maps": ["/places"] }
+  }
+}

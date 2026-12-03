@@ -1,0 +1,40 @@
+{
+  "opennpc": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "places": {
+    "counter": {
+      "name": "Shop counter",
+      "anchor": "x-arcanus-anchor:merchant-house/station"
+    },
+    "house": {}
+  },
+  "npcs": {
+    "penny": {
+      "name": "Penny",
+      "services": {
+        "shop": {
+          "type": "merchant",
+          "name": "Trade",
+          "station": "counter",
+          "provides": [
+            "item:health-potion",
+            "item:mana-potion"
+          ]
+        },
+        "forge": {
+          "type": "crafting",
+          "provides": [
+            "recipe:flame-wand",
+            "recipe:temper-flame-wand"
+          ]
+        },
+        "refill": {
+          "type": "x-arcanus-flask-refill",
+          "description": "A vendor service type."
+        }
+      }
+    }
+  }
+}

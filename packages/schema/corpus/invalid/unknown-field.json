@@ -1,0 +1,12 @@
+{
+  "opennpc": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "npcs": {
+    "a": {
+      "name": "A",
+      "mood": "calm"
+    }
+  }
+}

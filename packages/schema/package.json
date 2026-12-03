@@ -1,0 +1,35 @@
+{
+  "name": "@opennpc/schema",
+  "version": "0.1.0-draft.0",
+  "description": "The normative JSON Schema, exports declaration and specification prose for the OpenNPCSpec NPC document format.",
+  "license": "Apache-2.0",
+  "author": "Arctic Flame Games Ltd",
+  "keywords": [
+    "opennpc",
+    "npc",
+    "json-schema",
+    "gamedev",
+    "specification"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/msmith-game-dev/OpenNPCSpec.git",
+    "directory": "packages/schema"
+  },
+  "files": [
+    "opennpc-0.1-draft.schema.json",
+    "opennpc-0.1-draft.exports.json",
+    "SPECIFICATION.md",
+    "corpus",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "exports": {
+    "./0.1-draft": "./opennpc-0.1-draft.schema.json",
+    "./0.1-draft/exports": "./opennpc-0.1-draft.exports.json",
+    "./corpus": "./corpus/index.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/msmith-game-dev/OpenNPCSpec/main/packages/schema/opennpc-0.1-draft.schema.json",
+  "title": "OpenNPCSpec Document (0.1-draft)",
+  "description": "The normative schema for an OpenNPCSpec document: NPCs, their services, places and daily schedules. Structural validity is defined entirely by this schema; the semantic rules SEM-1 to SEM-4 sit outside it and are described in SPECIFICATION.md. DRAFT: no compatibility is promised between draft versions.",
+  "type": "object",
+  "required": ["opennpc", "info", "npcs"],
+  "properties": {
+    "opennpc": {
+      "description": "The specification version this document targets. A validator that does not know this version must reject the document rather than guess.",
+      "const": "0.1-draft"
+    },
+    "info": { "$ref": "#/$defs/info" },
+    "places": {
+      "description": "Places, keyed by place id (kind 'place'). Opaque to the format: the game resolves each to a position (ADR-0004).",
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": { "$ref": "#/$defs/place" }
+    },
+    "npcs": {
+      "description": "NPCs, keyed by NPC id (kind 'npc').",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": { "$ref": "#/$defs/npc" }
+    }
+  },
+  "patternProperties": {
+    "^x-": { "description": "Vendor extension. Contents are unconstrained and are never interpreted by the toolchain." }
+  },
+  "additionalProperties": false,
+
+  "$defs": {
+    "id": {
+      "$comment": "pattern + not/pattern rather than a negative lookahead, so validators built on RE2 can compile it.",
+      "description": "An authored identifier: kebab-case, not beginning with 'x-'.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "not": { "pattern": "^x-" }
+    },
+
+    "placeRef": {
+      "description": "A typed slot holding a place id. A redundant matching qualifier ('place:pool') is accepted (OpenGameSpec ADR-0004). Whether it names a place in the catalogue is SEM-1.",
+      "type": "string",
+      "pattern": "^(place:)?[a-z0-9]+(-[a-z0-9]+)*$",
+      "not": { "pattern": "^(place:)?x-" }
+    },
+
+    "reference": {
+      "$comment": "OpenGameSpec ADR-0004 open-slot grammar: a family kind with a kebab-case id-path, a vendor kind (x-...) with an opaque id, or an unqualified string with no colon (opaque host data).",
+      "description": "An open slot: 'speaker:zone1penny', 'recipe:flame-wand', 'x-arcanus-building:merchant-house', or an unqualified host string.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^([a-z0-9]+(-[a-z0-9]+)*:[a-z0-9]+(-[a-z0-9]+)*(/[a-z0-9]+(-[a-z0-9]+)*)*|x-[a-z0-9]+(-[a-z0-9]+)*:.+|[^:]+)$"
+    },
+
+    "openType": {
+      "description": "An open vocabulary value: kebab-case, vendor values prefixed x-.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+
+    "info": {
+      "description": "Document metadata. Permits no 'x-' extensions.",
+      "type": "object",
+      "required": ["title"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "version": { "description": "The version of this content. Unrelated to 'opennpc'.", "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "language": {
+          "description": "BCP 47 tag of the language names and titles are written in. Default 'en'.",
+          "type": "string",
+          "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "place": {
+      "type": "object",
+      "properties": {
+        "name": { "description": "Player-facing name, if the place is ever shown.", "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "anchor": {
+          "description": "What the game resolves to a position, as an open-slot reference (ADR-0004): 'x-arcanus-anchor:merchant-house/station'. Never coordinates.",
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "patternProperties": { "^x-": { "description": "Vendor extension. Never interpreted." } },
+      "additionalProperties": false
+    },
+
+    "npc": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "description": "Player-facing name.", "type": "string", "minLength": 1 },
+        "title": { "description": "Player-facing title or role, e.g. 'Merchant'.", "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "speaker": { "description": "The speaker that voices this NPC in dialogue (OpenDialogSpec kind 'speaker').", "$ref": "#/$defs/reference" },
+        "dialog": { "description": "The NPC's default dialog (OpenDialogSpec kind 'dialog').", "$ref": "#/$defs/reference" },
+        "home": { "description": "The building the NPC lives in, e.g. 'x-arcanus-building:merchant-house' (ADR-0004).", "$ref": "#/$defs/reference" },
+        "services": {
+          "description": "Services, keyed by service id (kind 'npc-service', id-path 'npc/service').",
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/id" },
+          "additionalProperties": { "$ref": "#/$defs/service" }
+        },
+        "schedule": { "$ref": "#/$defs/schedule" }
+      },
+      "patternProperties": { "^x-": { "description": "Vendor extension. Never interpreted." } },
+      "additionalProperties": false
+    },
+
+    "service": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "description": "Open vocabulary (ADR-0005). Recommended: merchant, crafting, study, alchemy, storage, village-management, refill. Vendor types begin x-.",
+          "$ref": "#/$defs/openType"
+        },
+        "name": { "description": "Player-facing label, e.g. a dialogue button.", "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "station": { "description": "A place where the service also works without the NPC.", "$ref": "#/$defs/placeRef" },
+        "provides": {
+          "description": "What the service offers, as open-slot references: 'recipe:flame-wand', 'item:health-potion'.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/reference" },
+          "uniqueItems": true
+        }
+      },
+      "patternProperties": { "^x-": { "description": "Vendor extension. Never interpreted." } },
+      "additionalProperties": false
+    },
+
+    "schedule": {
+      "description": "Where the NPC is through the day (ADR-0006). Each block lasts until the next block's 'from' in hour order; the last wraps past midnight.",
+      "type": "object",
+      "required": ["blocks"],
+      "properties": {
+        "fallback": { "description": "Where the NPC goes when the game cannot resolve a block's place (e.g. its building is not built yet).", "$ref": "#/$defs/placeRef" },
+        "blocks": {
+          "description": "Array order is irrelevant; hour order decides. Two blocks may not start at the same hour (SEM-2).",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/block" }
+        }
+      },
+      "patternProperties": { "^x-": { "description": "Vendor extension. Never interpreted." } },
+      "additionalProperties": false
+    },
+
+    "block": {
+      "type": "object",
+      "required": ["from", "activity", "place"],
+      "properties": {
+        "from": { "description": "Hour of day the block starts, 0 <= from < 24; fractions allowed (6.5 is 06:30).", "type": "number", "minimum": 0, "exclusiveMaximum": 24 },
+        "activity": {
+          "description": "home, work, meeting, wander, sleep, or a vendor activity beginning x-.",
+          "type": "string",
+          "pattern": "^(home|work|meeting|wander|sleep|x-[a-z0-9]+(-[a-z0-9]+)*)$"
+        },
+        "place": { "$ref": "#/$defs/placeRef" },
+        "interruptible": { "description": "Whether the player may stop the NPC for a conversation during this block. Default true.", "type": "boolean" },
+        "description": { "type": "string" }
+      },
+      "patternProperties": { "^x-": { "description": "Vendor extension. Never interpreted." } },
+      "additionalProperties": false
+    }
+  }
+}

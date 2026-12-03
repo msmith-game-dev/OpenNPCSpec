@@ -1,0 +1,193 @@
+{
+  "corpus": "opennpc-conformance",
+  "specVersion": "0.1-draft",
+  "schema": "../opennpc-0.1-draft.schema.json",
+  "description": "Conformance corpus for OpenNPCSpec 0.1-draft. Part of the specification, not an internal test fixture: any implementation may run it and report conformance, and adding a case can invalidate an existing claim. Every case is a catalogue of one document; SEM-4 (ids unique per kind across a catalogue) needs two and is not covered here. All paths are relative to this file.",
+  "layers": {
+    "schema": "Detectable by a stock JSON Schema 2020-12 validator against the normative schema alone.",
+    "semantic": "NOT expressible in JSON Schema. Cases at this layer PASS schema validation and are still invalid."
+  },
+  "cases": [
+    {
+      "file": "valid/minimal.json",
+      "expect": "valid",
+      "note": "The smallest document the specification permits: version, a title, one NPC with a name. No places, services or schedule."
+    },
+    {
+      "file": "valid/full-day-schedule.json",
+      "expect": "valid",
+      "note": "Every activity in the vocabulary, a fractional start hour, an uninterruptible block, and a fallback place. The last block wraps past midnight to 06:00."
+    },
+    {
+      "file": "valid/blocks-out-of-order.json",
+      "expect": "valid",
+      "note": "Blocks listed out of hour order. Array order is irrelevant; hour order decides which block applies."
+    },
+    {
+      "file": "valid/single-block.json",
+      "expect": "valid",
+      "note": "One block covers the whole day."
+    },
+    {
+      "file": "valid/services.json",
+      "expect": "valid",
+      "note": "Services with an open type vocabulary (one vendor type), a station place, and provides lists of foreign family references (unchecked in an open run)."
+    },
+    {
+      "file": "valid/identity-references.json",
+      "expect": "valid",
+      "note": "An NPC pointing at the speaker that voices it and its default dialog (OpenDialogSpec kinds, unchecked here) and at its home building (a vendor kind, never resolved)."
+    },
+    {
+      "file": "valid/own-references.json",
+      "expect": "valid",
+      "note": "Qualified references to kinds this specification defines resolve in the catalogue (SEM-3): npc, npc-service (npc/service id-path), place."
+    },
+    {
+      "file": "valid/redundant-place-qualifier.json",
+      "expect": "valid",
+      "note": "A typed place slot accepts a redundant place: qualifier (OpenGameSpec ADR-0004)."
+    },
+    {
+      "file": "valid/vendor-activity.json",
+      "expect": "valid",
+      "note": "A vendor activity. The vocabulary is closed except for x- values."
+    },
+    {
+      "file": "valid/extensions-all-locations.json",
+      "expect": "valid",
+      "note": "An x- extension at each of the six permitted locations: root, place, NPC, service, schedule, block."
+    },
+    {
+      "file": "invalid/missing-opennpc.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "No version declaration."
+    },
+    {
+      "file": "invalid/wrong-version.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "A version this schema does not implement."
+    },
+    {
+      "file": "invalid/no-npcs.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "A document defines at least one NPC."
+    },
+    {
+      "file": "invalid/npc-missing-name.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "An NPC has a name."
+    },
+    {
+      "file": "invalid/unknown-field.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "An unrecognised field without the x- prefix is rejected, never ignored."
+    },
+    {
+      "file": "invalid/extension-in-info.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "info is not an extension location."
+    },
+    {
+      "file": "invalid/id-not-kebab.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "NPC id is not kebab-case."
+    },
+    {
+      "file": "invalid/id-reserved-x-prefix.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "An id beginning x- is reserved for extensions."
+    },
+    {
+      "file": "invalid/activity-unknown.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "Activities are a closed vocabulary plus x- values."
+    },
+    {
+      "file": "invalid/hour-out-of-range.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "from is 0 <= from < 24; midnight is 0."
+    },
+    {
+      "file": "invalid/schedule-empty.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "A schedule has at least one block."
+    },
+    {
+      "file": "invalid/block-missing-place.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "A block names its place."
+    },
+    {
+      "file": "invalid/service-missing-type.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "A service has a type."
+    },
+    {
+      "file": "invalid/place-wrong-kind.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "A typed place slot accepts a bare id or a place: qualifier, not another kind."
+    },
+    {
+      "file": "invalid/reference-bad-qualified.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "A colon makes a reference qualified; a family kind needs kebab-case kind and id. Host ids with a colon are written as vendor kinds."
+    },
+    {
+      "file": "invalid/provides-duplicate.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "provides lists each reference once."
+    },
+    {
+      "file": "invalid/block-place-dangling.json",
+      "expect": "invalid",
+      "layer": "semantic",
+      "rule": "SEM-1",
+      "note": "A block names a place the catalogue does not define. PASSES schema validation: JSON Schema cannot check that a string resolves to a key elsewhere in the document."
+    },
+    {
+      "file": "invalid/station-dangling.json",
+      "expect": "invalid",
+      "layer": "semantic",
+      "rule": "SEM-1",
+      "note": "A service station names no place."
+    },
+    {
+      "file": "invalid/fallback-dangling.json",
+      "expect": "invalid",
+      "layer": "semantic",
+      "rule": "SEM-1",
+      "note": "A fallback names no place."
+    },
+    {
+      "file": "invalid/blocks-same-hour.json",
+      "expect": "invalid",
+      "layer": "semantic",
+      "rule": "SEM-2",
+      "note": "Two blocks start at 08:00, so which applies is undefined."
+    },
+    {
+      "file": "invalid/own-reference-dangling.json",
+      "expect": "invalid",
+      "layer": "semantic",
+      "rule": "SEM-3",
+      "note": "A qualified reference to a kind this specification defines must resolve, even in an open slot."
+    }
+  ]
+}

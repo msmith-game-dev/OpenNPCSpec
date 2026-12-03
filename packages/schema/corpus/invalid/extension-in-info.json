@@ -1,0 +1,12 @@
+{
+  "opennpc": "0.1-draft",
+  "info": {
+    "title": "t",
+    "x-a": 1
+  },
+  "npcs": {
+    "a": {
+      "name": "A"
+    }
+  }
+}
