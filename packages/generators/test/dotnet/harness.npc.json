@@ -1,0 +1,36 @@
+{
+  "opennpc": "0.1-draft",
+  "info": { "title": "Harness", "description": "Exercises the emitted catalogue and ScheduleRules from test/dotnet/Harness.cs." },
+  "x-harness": { "b": 2, "a": [1] },
+  "places": {
+    "counter": { "name": "Shop counter", "anchor": "x-arcanus-anchor:merchant-house/station" },
+    "house": { "name": "Penny's house" },
+    "pool": { "x-light": "warm" }
+  },
+  "npcs": {
+    "penny": {
+      "name": "Penny",
+      "title": "Merchant",
+      "speaker": "speaker:penny",
+      "dialog": "dialog:penny-everyday",
+      "home": "x-arcanus-building:merchant-house",
+      "services": {
+        "shop": { "type": "merchant", "name": "Trade", "station": "counter", "provides": ["item:health-potion", "item:mana-potion"] },
+        "appraise": { "type": "x-appraisal" }
+      },
+      "schedule": {
+        "fallback": "house",
+        "blocks": [
+          { "from": 23, "activity": "sleep", "place": "house", "interruptible": false },
+          { "from": 6, "activity": "home", "place": "house" },
+          { "from": 8, "activity": "work", "place": "counter" },
+          { "from": 12.5, "activity": "meeting", "place": "pool" },
+          { "from": 13, "activity": "work", "place": "place:counter" },
+          { "from": 18, "activity": "x-arcanus-fishing", "place": "pool", "x-rod": "willow" }
+        ]
+      }
+    },
+    "lowkey": { "name": "Lowkey", "schedule": { "blocks": [{ "from": 0, "activity": "wander", "place": "pool" }] } },
+    "statue": { "name": "Statue" }
+  }
+}

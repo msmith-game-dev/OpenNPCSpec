@@ -1,0 +1,55 @@
+{{> header}}
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+
+namespace {{namespace}}
+{
+    /// <summary>Every place: a typed id constant and its data.</summary>
+    public static class NpcPlaces
+    {
+{{#each places}}
+        /// <summary>
+{{#each summaryLines}}
+        ///{{{this}}}
+{{/each}}
+        /// </summary>
+        public const string {{constName}} = {{{idLiteral}}};
+
+{{/each}}
+        private static readonly PlaceData[] _places = new PlaceData[]
+        {
+{{#each places}}
+            new PlaceData(
+                {{constName}},
+                {{{nameLiteral}}},
+                {{{descriptionLiteral}}},
+                {{{anchorLiteral}}},
+                new NpcExtension[]
+                {
+{{#each extensions}}
+                    {{> extension}}
+{{/each}}
+                }),
+{{/each}}
+        };
+
+        /// <summary>Every place, sorted by id (ordinal).</summary>
+        public static readonly IReadOnlyList<PlaceData> All = new ReadOnlyCollection<PlaceData>(_places);
+
+        /// <summary>The place with this id, or null. Allocates nothing.</summary>
+        public static PlaceData Find(string id)
+        {
+            var low = 0;
+            var high = _places.Length - 1;
+            while (low <= high)
+            {
+                var mid = low + ((high - low) >> 1);
+                var order = string.CompareOrdinal(_places[mid].Id, id);
+                if (order == 0) return _places[mid];
+                if (order < 0) low = mid + 1;
+                else high = mid - 1;
+            }
+            return null;
+        }
+    }
+}

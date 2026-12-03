@@ -1,0 +1,92 @@
+{{> header}}
+namespace {{namespace}}
+{
+    /// <summary>
+{{#each npc.summaryLines}}
+    ///{{{this}}}
+{{/each}}
+    /// </summary>
+    public static class {{npc.className}}
+    {
+        /// <summary>The NPC id, as a typed constant: a renamed NPC is a compile error, not a silent miss.</summary>
+        public const string Id = {{{npc.idLiteral}}};
+{{#each npc.services}}
+
+        /// <summary>
+{{#each summaryLines}}
+        ///{{{this}}}
+{{/each}}
+        /// </summary>
+        public const string {{constName}} = {{{idLiteral}}};
+{{/each}}
+
+        /// <summary>This NPC as authored.</summary>
+        public static readonly NpcData Data = new NpcData(
+            Id,
+            {{{npc.nameLiteral}}},
+            {{{npc.titleLiteral}}},
+            {{{npc.descriptionLiteral}}},
+            {{{npc.speakerLiteral}}},
+            {{{npc.dialogLiteral}}},
+            {{{npc.homeLiteral}}},
+            new ServiceData[]
+            {
+{{#each npc.services}}
+                new ServiceData(
+                    {{constName}},
+                    {{{typeLiteral}}},
+                    {{{nameLiteral}}},
+                    {{{descriptionLiteral}}},
+                    {{{stationLiteral}}},
+                    new EntityRef[]
+                    {
+{{#each provides}}
+                        {{{this}}},
+{{/each}}
+                    },
+                    new NpcExtension[]
+                    {
+{{#each extensions}}
+                        {{> extension}}
+{{/each}}
+                    }),
+{{/each}}
+            },
+{{#if npc.schedule}}
+            new ScheduleData(
+                {{{npc.schedule.fallbackLiteral}}},
+                new ScheduleBlockData[]
+                {
+{{#each npc.schedule.blocks}}
+                    new ScheduleBlockData(
+                        {{{fromLiteral}}},
+                        NpcActivity.{{activityKind}},
+                        {{{activityLiteral}}},
+                        {{{placeLiteral}}},
+                        {{{interruptibleLiteral}}},
+                        {{{descriptionLiteral}}},
+                        new NpcExtension[]
+                        {
+{{#each extensions}}
+                            {{> extension}}
+{{/each}}
+                        }),
+{{/each}}
+                },
+                new NpcExtension[]
+                {
+{{#each npc.schedule.extensions}}
+                    {{> extension}}
+{{/each}}
+                }),
+{{else}}
+            null,
+{{/if}}
+            new NpcExtension[]
+            {
+{{#each npc.extensions}}
+                {{> extension}}
+{{/each}}
+            });
+    }
+}
