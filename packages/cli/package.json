@@ -1,0 +1,46 @@
+{
+  "name": "@opennpc/cli",
+  "version": "0.1.0-draft.0",
+  "description": "Command-line validator and code generator for OpenNPCSpec NPC documents.",
+  "license": "Apache-2.0",
+  "author": "Arctic Flame Games Ltd",
+  "type": "module",
+  "keywords": [
+    "opennpc",
+    "npc",
+    "cli",
+    "validator",
+    "codegen",
+    "unity",
+    "gamedev"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/msmith-game-dev/OpenNPCSpec.git",
+    "directory": "packages/cli"
+  },
+  "bin": {
+    "opennpc": "./dist/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/run.d.ts",
+      "default": "./dist/run.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@opennpc/core": "workspace:*",
+    "@opennpc/generators": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
