@@ -1,6 +1,7 @@
 # ADR-0002: Cross-specification references — defer to OpenGameSpec ADR-0004; kinds npc, npc-service, place
 
-- **Status:** Proposed
+- **Status:** Accepted
+- **Decided:** 2026-12-03
 - **Date:** 2026-12-03
 - **Deciders:** Project owner (@msmith-game-dev)
 
@@ -36,3 +37,10 @@ voices them (OpenDialogSpec `speaker`), their default dialog (`dialog`), the rec
 
 - Positive: Arcanus's NPC↔dialog↔item links all have a form; `talk` objectives can target `npc:`.
 - Negative: references to other specifications stay unchecked until a tool reads their exports.
+
+## Review notes
+
+Accepted 2026-12-03 without a line-by-line review. The six founding records were posted to the
+project owner together (Guild Hall question `b9cc8b8d`) with acceptance as the stated fallback, on the
+owner's standing instruction: approve founding decisions, ask for changes after. A requested change is
+a superseding record, not an edit here.

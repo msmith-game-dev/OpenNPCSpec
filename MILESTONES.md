@@ -1,18 +1,18 @@
 # Milestones
 
-## Decide what an NPC document is
+## Decide what an NPC document is — COMPLETED 2026-12-03
 
 > Founding ADRs before any schema: conventions, references, scope, places, services, schedules.
 
 ### Acceptance Criteria
 
-- [ ] Each founding ADR accepted, each stating whether it adopts or diverges from the family conventions
-- [ ] Cross-specification references deferred to OpenGameSpec ADR-0004, kinds named
+- [x] Each founding ADR accepted, each stating whether it adopts or diverges from the family conventions
+- [x] Cross-specification references deferred to OpenGameSpec ADR-0004, kinds named
 
 ### Tasks
 
-- [ ] Draft the ADRs as `Proposed`
-- [ ] Review them, record the outcome
+- [x] Draft the ADRs as `Proposed`
+- [x] Review them, record the outcome — accepted unchanged (Guild Hall question `b9cc8b8d`, fallback accept)
 
 ---
 

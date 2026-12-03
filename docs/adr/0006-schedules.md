@@ -1,6 +1,7 @@
 # ADR-0006: A schedule is a list of blocks by start hour, wrapping past midnight; the generated rule is pure
 
-- **Status:** Proposed
+- **Status:** Accepted
+- **Decided:** 2026-12-03
 - **Date:** 2026-12-03
 - **Deciders:** Project owner (@msmith-game-dev)
 
@@ -38,3 +39,10 @@ given hour.
 
 - Positive: every hour has exactly one block; the rule is trivial to test and identical everywhere.
 - Negative: no weekly variation; `meeting` partners are implied by sharing a place, not modelled.
+
+## Review notes
+
+Accepted 2026-12-03 without a line-by-line review. The six founding records were posted to the
+project owner together (Guild Hall question `b9cc8b8d`) with acceptance as the stated fallback, on the
+owner's standing instruction: approve founding decisions, ask for changes after. A requested change is
+a superseding record, not an edit here.

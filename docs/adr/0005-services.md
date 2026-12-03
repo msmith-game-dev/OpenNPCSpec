@@ -1,6 +1,7 @@
 # ADR-0005: Services are keyed per NPC, typed by an open vocabulary, and describe — never implement
 
-- **Status:** Proposed
+- **Status:** Accepted
+- **Decided:** 2026-12-03
 - **Date:** 2026-12-03
 - **Deciders:** Project owner (@msmith-game-dev)
 
@@ -32,3 +33,10 @@ are `NPCUtility` flags. Dialogue's `open` effect needs something to point at.
 
 - Positive: `NPCUtility` maps 1:1; dialogue service buttons become references.
 - Negative: an open `type` means typos are not caught; `provides` is unchecked across specs.
+
+## Review notes
+
+Accepted 2026-12-03 without a line-by-line review. The six founding records were posted to the
+project owner together (Guild Hall question `b9cc8b8d`) with acceptance as the stated fallback, on the
+owner's standing instruction: approve founding decisions, ask for changes after. A requested change is
+a superseding record, not an edit here.

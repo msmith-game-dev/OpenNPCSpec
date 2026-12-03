@@ -1,6 +1,7 @@
 # ADR-0001: Adopt the family's format and toolchain conventions, as OpenDialogSpec and OpenItemSpec did
 
-- **Status:** Proposed
+- **Status:** Accepted
+- **Decided:** 2026-12-03
 - **Date:** 2026-12-03
 - **Deciders:** Project owner (@msmith-game-dev)
 - **Driven by:** Arcanus Legends' living village (`docs/game_design/living_village.md` §4, §5, §7.3–7.5):
@@ -37,3 +38,10 @@ its open parts are open values (service types, activity extensions).
 - Positive: a fourth adopter of the conventions; Arcanus consumes NPCs exactly as quests and dialogue.
 - Negative: a fourth copy of the parsing / CLI / emitted-file plumbing; the `ONS` code space is
   permanent from the first release; a local-only repository cannot be referenced by URL until public.
+
+## Review notes
+
+Accepted 2026-12-03 without a line-by-line review. The six founding records were posted to the
+project owner together (Guild Hall question `b9cc8b8d`) with acceptance as the stated fallback, on the
+owner's standing instruction: approve founding decisions, ask for changes after. A requested change is
+a superseding record, not an edit here.

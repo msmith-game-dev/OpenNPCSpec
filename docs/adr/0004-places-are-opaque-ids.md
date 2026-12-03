@@ -1,6 +1,7 @@
 # ADR-0004: Places are opaque ids the game resolves; a home is a reference, not a place
 
-- **Status:** Proposed
+- **Status:** Accepted
+- **Decided:** 2026-12-03
 - **Date:** 2026-12-03
 - **Deciders:** Project owner (@msmith-game-dev)
 
@@ -32,3 +33,10 @@ not have built yet (rescued NPCs wait at the Mayor's house).
 
 - Positive: documents survive scene edits and runtime placement; places are checkable ids.
 - Negative: nothing checks that the game can actually resolve an anchor — an Arcanus test must.
+
+## Review notes
+
+Accepted 2026-12-03 without a line-by-line review. The six founding records were posted to the
+project owner together (Guild Hall question `b9cc8b8d`) with acceptance as the stated fallback, on the
+owner's standing instruction: approve founding decisions, ask for changes after. A requested change is
+a superseding record, not an edit here.

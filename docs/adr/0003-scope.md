@@ -1,6 +1,7 @@
 # ADR-0003: Scope — who an NPC is, what they offer, where they live, when they are where; not how they behave
 
-- **Status:** Proposed
+- **Status:** Accepted
+- **Decided:** 2026-12-03
 - **Date:** 2026-12-03
 - **Deciders:** Project owner (@msmith-game-dev)
 - **Driven by:** living_village.md §4 (services NPC → building → station), §5 (schedules), §7.4
@@ -32,3 +33,10 @@ rules (game-specific; `x-` fields).
 
 - Positive: a small format that ships; every Arcanus need in §4–§5 is covered.
 - Negative: games with richer NPCs will reach for `x-` quickly; unlock rules stay per game.
+
+## Review notes
+
+Accepted 2026-12-03 without a line-by-line review. The six founding records were posted to the
+project owner together (Guild Hall question `b9cc8b8d`) with acceptance as the stated fallback, on the
+owner's standing instruction: approve founding decisions, ask for changes after. A requested change is
+a superseding record, not an edit here.
